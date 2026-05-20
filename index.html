@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap');
+
+:root{
+  --bg:#09090f;
+  --bg2:#0d0d16;
+  --bg3:#12121e;
+  --surface:#16162a;
+  --surface2:#1c1c30;
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.1);
+  --cyan:#4df0ff;
+  --cyan2:#00bcd4;
+  --violet:#7c6aff;
+  --violet2:#a78bfa;
+  --text:#f0f0ff;
+  --text2:#8888aa;
+  --text3:#44445a;
+  --grad:linear-gradient(135deg,#4df0ff,#7c6aff);
+  --grad2:linear-gradient(135deg,#7c6aff,#4df0ff);
+  --glow-c:rgba(77,240,255,0.15);
+  --glow-v:rgba(124,106,255,0.15);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;overflow-x:hidden;line-height:1.6}
+
+::-webkit-scrollbar{width:2px}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:2px}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.6)}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes borderPulse{0%,100%{border-color:rgba(77,240,255,.1)}50%{border-color:rgba(77,240,255,.35)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 20px rgba(77,240,255,.1)}50%{box-shadow:0 0 40px rgba(77,240,255,.25)}}
+@keyframes countUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gridReveal{from{opacity:0}to{opacity:1}}
+@keyframes lineGrow{from{width:0}to{width:100%}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5vw;transition:all .4s}
+.nav.scrolled{background:rgba(9,9,15,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.logo-icon{width:36px;height:36px;border-radius:8px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--bg);letter-spacing:-1px}
+.logo-name{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;letter-spacing:.5px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-sub{font-size:9px;letter-spacing:3px;color:var(--text3);font-family:'DM Mono',monospace;text-transform:uppercase;margin-top:-2px}
+
+.nav-links{display:flex;align-items:center;gap:0}
+.nl{background:none;border:none;color:var(--text2);font-family:'Cabinet Grotesk',sans-serif;font-weight:500;font-size:13px;padding:8px 16px;cursor:pointer;transition:color .25s;position:relative}
+.nl:hover{color:var(--text)}
+.nl::after{content:'';position:absolute;bottom:4px;left:50%;right:50%;height:1px;background:var(--grad);transition:all .3s;border-radius:1px}
+.nl.act{color:var(--text)}
+.nl.act::after,.nl:hover::after{left:16px;right:16px}
+
+.nav-right{display:flex;align-items:center;gap:10px}
+.btn-ghost{padding:8px 20px;background:transparent;border:1px solid var(--border2);color:var(--text2);font-family:'Cabinet Grotesk',sans-serif;font-weight:500;font-size:13px;border-radius:8px;cursor:pointer;transition:all .25s}
+.btn-ghost:hover{border-color:rgba(77,240,255,.4);color:var(--text);background:rgba(77,240,255,.05)}
+.btn-primary{padding:9px 22px;background:var(--grad);color:var(--bg);font-family:'Syne',sans-serif;font-weight:700;font-size:13px;border:none;border-radius:8px;cursor:pointer;transition:all .3s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(77,240,255,.25)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:120px 5vw 80px;text-align:center}
+
+/* Grid bg */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;animation:gridReveal 1.2s ease both}
+.hero-grid::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(77,240,255,.06) 0%,rgba(124,106,255,.04) 40%,transparent 70%)}
+
+/* Glowing orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.orb1{width:400px;height:400px;background:rgba(77,240,255,.08);top:-80px;left:-80px;animation:floatY 8s ease-in-out infinite}
+.orb2{width:350px;height:350px;background:rgba(124,106,255,.1);bottom:-60px;right:-60px;animation:floatY 10s ease-in-out infinite 2s}
+.orb3{width:200px;height:200px;background:rgba(77,240,255,.05);top:40%;left:60%;animation:floatY 6s ease-in-out infinite 4s}
+
+/* Eye logo hero */
+.hero-eye-wrap{position:relative;width:80px;height:80px;display:flex;align-items:center;justify-content:center;margin:0 auto 32px;animation:fadeIn .8s ease .1s both}
+.hero-eye-ring{position:absolute;border-radius:50%;border:1px solid}
+.her1{inset:0;border-color:rgba(77,240,255,.2);animation:spin 14s linear infinite}
+.her2{inset:10px;border-color:rgba(124,106,255,.15);animation:spin 10s linear infinite reverse}
+
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(77,240,255,.06);border:1px solid rgba(77,240,255,.18);border-radius:20px;padding:6px 16px;margin-bottom:28px;animation:fadeUp .7s ease .2s both}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+.badge-text{font-family:'DM Mono',monospace;font-size:11px;color:var(--cyan);letter-spacing:1px}
+
+.hero-h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,6.5vw,80px);line-height:1.05;letter-spacing:-2px;margin-bottom:20px;animation:fadeUp .8s ease .3s both}
+.hero-h1 .line1{display:block;color:var(--text)}
+.hero-h1 .line2{display:block;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% auto;animation:shimmer 4s linear infinite .8s}
+
+.hero-p{font-size:17px;color:var(--text2);max-width:520px;margin:0 auto 40px;line-height:1.75;animation:fadeUp .8s ease .4s both}
+
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s ease .5s both;margin-bottom:60px}
+.hero-btn-p{padding:14px 32px;background:var(--grad);color:var(--bg);font-family:'Syne',sans-serif;font-weight:700;font-size:14px;border:none;border-radius:10px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.hero-btn-p::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent,rgba(255,255,255,.15),transparent);transform:translateX(-100%);transition:transform .5s}
+.hero-btn-p:hover::after{transform:translateX(100%)}
+.hero-btn-p:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(77,240,255,.3)}
+.hero-btn-o{padding:13px 30px;background:rgba(255,255,255,.03);border:1px solid var(--border2);color:var(--text);font-family:'Syne',sans-serif;font-weight:600;font-size:14px;border-radius:10px;cursor:pointer;transition:all .3s}
+.hero-btn-o:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+
+/* Dashboard mockup */
+.hero-mockup{width:100%;max-width:860px;margin:0 auto;background:var(--bg3);border:1px solid var(--border2);border-radius:16px;overflow:hidden;animation:fadeUp 1s ease .6s both;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 60px rgba(77,240,255,.08),inset 0 1px 0 rgba(255,255,255,.08)}
+.mockup-bar{background:var(--surface);padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.mockup-dot{width:10px;height:10px;border-radius:50%}
+.mockup-url{flex:1;background:var(--bg);border-radius:5px;padding:5px 12px;font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin:0 12px}
+.mockup-body{display:grid;grid-template-columns:180px 1fr;min-height:260px}
+.mockup-sidebar{background:var(--surface);border-right:1px solid var(--border);padding:16px}
+.mock-menu-item{padding:7px 10px;border-radius:5px;font-family:'Cabinet Grotesk',sans-serif;font-size:11px;margin-bottom:4px;cursor:default}
+.mock-active{background:rgba(77,240,255,.08);color:var(--cyan);border:1px solid rgba(77,240,255,.15)}
+.mock-inactive{color:var(--text3)}
+.mockup-main{padding:20px;display:flex;flex-direction:column;gap:14px}
+.mock-stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mock-stat{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px}
+.mock-stat-n{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.mock-stat-l{font-size:10px;color:var(--text3);margin-top:2px;font-family:'DM Mono',monospace;letter-spacing:.5px}
+.mock-chart{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;flex:1}
+.mock-chart-bars{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:8px}
+.bar{border-radius:3px 3px 0 0;background:var(--grad);min-width:14px;opacity:.7;transition:opacity .3s}
+.bar:hover{opacity:1}
+
+/* ── SECTION COMMONS ── */
+.sec{padding:100px 5vw;position:relative}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--cyan);margin-bottom:16px;text-transform:uppercase}
+.sec-tag::before{content:'';width:20px;height:1px;background:var(--cyan)}
+.sec-tag-v{color:var(--violet2)}
+.sec-tag-v::before{background:var(--violet2)}
+.sec-h{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,4vw,48px);line-height:1.1;letter-spacing:-1px;margin-bottom:16px}
+.sec-h .hl{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-p{font-size:15px;color:var(--text2);line-height:1.75;max-width:500px}
+
+/* REVEAL animation */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ── MARQUEE ── */
+.marquee-section{padding:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;position:relative}
+.marquee-track{display:flex;width:max-content;animation:marquee 22s linear infinite}
+.marquee-item{display:flex;align-items:center;gap:12px;padding:0 40px;white-space:nowrap;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--text3);letter-spacing:.5px}
+.marquee-sep{width:5px;height:5px;border-radius:50%;background:var(--grad);flex-shrink:0}
+
+/* ── SERVICES ── */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:60px}
+.svc-card{background:var(--bg2);padding:36px 32px;transition:all .4s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(77,240,255,.05),transparent);opacity:0;transition:opacity .4s}
+.svc-card:hover{background:var(--bg3)}
+.svc-card:hover::before{opacity:1}
+.svc-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:2px;margin-bottom:20px}
+.svc-icon-box{width:44px;height:44px;border-radius:10px;background:rgba(77,240,255,.06);border:1px solid rgba(77,240,255,.12);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px;transition:all .4s}
+.svc-card:hover .svc-icon-box{background:rgba(77,240,255,.12);border-color:rgba(77,240,255,.3);transform:scale(1.1)}
+.svc-h{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:var(--text);margin-bottom:10px}
+.svc-p{font-size:13px;color:var(--text2);line-height:1.65}
+.svc-arrow{position:absolute;bottom:24px;right:24px;font-size:18px;color:var(--text3);transition:all .4s;transform:rotate(-45deg)}
+.svc-card:hover .svc-arrow{color:var(--cyan);transform:rotate(0deg)}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-visual{position:relative;height:480px;display:flex;align-items:center;justify-content:center}
+.about-card-main{background:var(--surface);border:1px solid var(--border2);border-radius:16px;padding:28px;width:280px;position:relative;z-index:2;animation:glowPulse 4s ease-in-out infinite}
+.about-card-float{position:absolute;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:18px 22px}
+.acf1{top:8%;right:0%;width:180px}
+.acf2{bottom:10%;left:-4%;width:200px}
+.acf-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.acf-val{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.check-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.check-icon{width:20px;height:20px;border-radius:5px;background:rgba(77,240,255,.1);border:1px solid rgba(77,240,255,.2);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:2px}
+.check-text{font-size:14px;color:var(--text2);line-height:1.5}
+
+/* ── PROJECTS ── */
+.proj-list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:60px}
+.proj-row{background:var(--bg2);padding:28px 32px;display:grid;grid-template-columns:60px 1fr auto 120px auto;align-items:center;gap:24px;transition:all .35s;cursor:default}
+.proj-row:hover{background:var(--bg3)}
+.proj-num{font-family:'DM Mono',monospace;font-size:12px;color:var(--text3);letter-spacing:1px}
+.proj-info-h{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--text);margin-bottom:3px;transition:color .3s}
+.proj-row:hover .proj-info-h{color:var(--cyan)}
+.proj-info-p{font-size:12px;color:var(--text3)}
+.proj-tag-chip{padding:4px 12px;border-radius:20px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;border:1px solid;text-align:center}
+.tag-active{color:#00ff9f;border-color:rgba(0,255,159,.25);background:rgba(0,255,159,.05)}
+.tag-pending{color:var(--violet2);border-color:rgba(167,139,250,.25);background:rgba(167,139,250,.05)}
+.tag-done{color:var(--cyan);border-color:rgba(77,240,255,.25);background:rgba(77,240,255,.05)}
+.proj-tech{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3)}
+.proj-arrow{font-size:16px;color:var(--text3);transition:all .35s}
+.proj-row:hover .proj-arrow{color:var(--cyan);transform:translateX(4px)}
+
+/* ── WORKSHOPS ── */
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.ws-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px 24px;transition:all .4s;position:relative;overflow:hidden}
+.ws-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transition:transform .4s;transform-origin:left}
+.ws-card:hover{border-color:rgba(77,240,255,.25);transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,.4)}
+.ws-card:hover::after{transform:scaleX(1)}
+.ws-em{font-size:26px;margin-bottom:16px;display:block}
+.ws-h{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:var(--text);margin-bottom:8px}
+.ws-p{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:18px}
+.ws-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.ws-chip{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:3px 9px;letter-spacing:.5px}
+.ws-btn{font-family:'Cabinet Grotesk',sans-serif;font-weight:600;font-size:13px;color:var(--cyan);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:0;transition:gap .3s}
+.ws-btn:hover{gap:10px}
+
+/* ── PRICING ── */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px;max-width:1000px;margin-left:auto;margin-right:auto}
+.pc{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:36px 28px;position:relative;transition:all .4s;overflow:hidden}
+.pc:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.pc-feat-card{border-color:rgba(77,240,255,.3);background:linear-gradient(160deg,rgba(77,240,255,.04),rgba(124,106,255,.04));box-shadow:0 0 40px rgba(77,240,255,.08),inset 0 1px 0 rgba(77,240,255,.1)}
+.pc-feat-card:hover{box-shadow:0 24px 64px rgba(77,240,255,.12)}
+.pc-glow{position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(77,240,255,.12),transparent 70%);pointer-events:none}
+.pc-badge{display:inline-block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--cyan);background:rgba(77,240,255,.08);border:1px solid rgba(77,240,255,.2);border-radius:20px;padding:4px 14px;margin-bottom:16px}
+.pc-tier{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--text);margin-bottom:8px}
+.pc-desc{font-size:13px;color:var(--text3);margin-bottom:24px;line-height:1.5}
+.pc-price-wrap{display:flex;align-items:baseline;gap:4px;margin-bottom:6px}
+.pc-price{font-family:'Syne',sans-serif;font-weight:900;font-size:40px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pc-period{font-family:'DM Mono',monospace;font-size:12px;color:var(--text3)}
+.pc-sep{height:1px;background:var(--border);margin:24px 0}
+.pc-feat-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pf-check{width:18px;height:18px;border-radius:5px;background:rgba(77,240,255,.08);border:1px solid rgba(77,240,255,.15);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--cyan);flex-shrink:0}
+.pf-text{font-size:13px;color:var(--text2)}
+.pc-btn{width:100%;padding:14px;margin-top:24px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;border-radius:10px;cursor:pointer;transition:all .3s}
+.pc-btn-outline{background:transparent;border:1px solid var(--border2);color:var(--text2)}
+.pc-btn-outline:hover{border-color:rgba(77,240,255,.4);color:var(--text);background:rgba(77,240,255,.04)}
+.pc-btn-grad{background:var(--grad);border:none;color:var(--bg)}
+.pc-btn-grad:hover{opacity:.9;box-shadow:0 8px 28px rgba(77,240,255,.3);transform:translateY(-2px)}
+
+/* ── TEAM ── */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px}
+.tc{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .4s;position:relative}
+.tc:hover{transform:translateY(-6px);border-color:rgba(77,240,255,.2);box-shadow:0 16px 48px rgba(0,0,0,.4)}
+.tc-top{height:80px;position:relative;overflow:hidden}
+.tc-av{position:absolute;bottom:-20px;left:22px;width:52px;height:52px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:900;font-size:16px;color:var(--bg);border:2px solid var(--bg2)}
+.tc-body{padding:28px 22px 22px}
+.tc-name{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--text);margin-bottom:2px}
+.tc-role{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:12px}
+.tc-desc{font-size:12px;color:var(--text3);line-height:1.55;margin-bottom:16px}
+.tc-links{display:flex;flex-direction:column;gap:4px}
+.tc-link{font-size:11px;color:var(--text3);text-decoration:none;transition:color .2s;font-family:'DM Mono',monospace}
+.tc-link:hover{color:var(--cyan)}
+
+/* ── TESTIMONIALS ── */
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px}
+.tst{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px 24px;position:relative;transition:all .35s}
+.tst:hover{border-color:rgba(77,240,255,.15);transform:translateY(-3px)}
+.tst-q{font-family:'Syne',sans-serif;font-size:48px;line-height:1;color:rgba(77,240,255,.15);margin-bottom:12px}
+.tst-p{font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:22px;font-style:italic}
+.tst-author{display:flex;align-items:center;gap:12px}
+.tst-av{width:40px;height:40px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:var(--bg);flex-shrink:0}
+.tst-name{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--text)}
+.tst-role{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;letter-spacing:.5px}
+
+/* ── CONTACT ── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start;margin-top:60px}
+.contact-info{display:flex;flex-direction:column;gap:16px}
+.ci-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px 22px;transition:all .3s}
+.ci-card:hover{border-color:rgba(77,240,255,.2)}
+.ci-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:8px}
+.ci-val{font-size:13px;color:var(--text2);line-height:1.65}
+.ci-val a{color:var(--text2);text-decoration:none;transition:color .2s}
+.ci-val a:hover{color:var(--cyan)}
+.wa-card{background:rgba(0,255,119,.04);border:1px solid rgba(0,255,119,.15);border-radius:12px;padding:18px 22px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .3s;text-decoration:none}
+.wa-card:hover{background:rgba(0,255,119,.08);border-color:rgba(0,255,119,.3);transform:translateY(-2px)}
+.wa-text{font-family:'Syne',sans-serif;font-weight:600;font-size:14px;color:#00ff77}
+.form-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:36px}
+.form-h{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:var(--text);margin-bottom:24px;letter-spacing:-.5px}
+.field{width:100%;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:13px 16px;font-family:'Cabinet Grotesk',sans-serif;font-size:14px;border-radius:10px;outline:none;transition:all .3s;margin-bottom:12px}
+.field:focus{border-color:rgba(77,240,255,.5);background:var(--bg3);box-shadow:0 0 0 3px rgba(77,240,255,.08)}
+.field::placeholder{color:var(--text3);font-size:13px}
+textarea.field{resize:vertical;min-height:120px}
+.submit-btn{width:100%;padding:15px;background:var(--grad);color:var(--bg);font-family:'Syne',sans-serif;font-weight:800;font-size:14px;border:none;border-radius:10px;cursor:pointer;transition:all .3s;letter-spacing:.3px;margin-top:4px}
+.submit-btn:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 12px 36px rgba(77,240,255,.3)}
+
+/* ── FOOTER ── */
+.footer{border-top:1px solid var(--border);padding:48px 5vw 28px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-col-h{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--text);margin-bottom:18px;letter-spacing:.3px}
+.footer-link{font-size:13px;color:var(--text3);display:block;margin-bottom:10px;cursor:pointer;transition:color .2s;text-decoration:none}
+.footer-link:hover{color:var(--text)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:.5px}
+.footer-loc{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:2px}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="logo" onclick="go('hero')">
+      <div class="logo-icon">LTS</div>
+      <div>
+        <div class="logo-name">LOOKS TECH</div>
+        <div class="logo-sub">Solutions</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <button class="nl act" onclick="go('hero')">Home</button>
+      <button class="nl" onclick="go('services')">Services</button>
+      <button class="nl" onclick="go('about')">About</button>
+      <button class="nl" onclick="go('projects')">Projects</button>
+      <button class="nl" onclick="go('workshops')">Workshops</button>
+      <button class="nl" onclick="go('pricing')">Pricing</button>
+      <button class="nl" onclick="go('team')">Team</button>
+    </div>
+    <div class="nav-right">
+      <button class="btn-ghost" onclick="go('contact')">Contact</button>
+      <button class="btn-primary" onclick="go('workshops')">Get Started →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="hero-eye-wrap">
+    <div class="hero-eye-ring her1"></div>
+    <div class="hero-eye-ring her2"></div>
+    <svg width="44" height="44" viewBox="0 0 100 100" style="filter:drop-shadow(0 0 12px rgba(77,240,255,.7));position:relative;z-index:1">
+      <defs><linearGradient id="eg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4df0ff"/><stop offset="100%" stop-color="#7c6aff"/></linearGradient></defs>
+      <path d="M8 50 Q50 12 92 50 Q50 88 8 50Z" fill="url(#eg)" opacity=".9"/>
+      <circle cx="50" cy="50" r="18" fill="#050510"/>
+      <circle cx="50" cy="50" r="10" fill="#020208"/>
+      <circle cx="44" cy="44" r="3.5" fill="white" opacity=".9"/>
+      <line x1="8" y1="50" x2="0" y2="50" stroke="#4df0ff" stroke-width="1.5"/>
+      <line x1="92" y1="50" x2="100" y2="50" stroke="#4df0ff" stroke-width="1.5"/>
+      <circle cx="0" cy="50" r="2" fill="#4df0ff"/><circle cx="100" cy="50" r="2" fill="#4df0ff"/>
+    </svg>
+  </div>
+
+  <div class="badge">
+    <span class="badge-dot"></span>
+    <span class="badge-text">Now Accepting New Projects — 2025</span>
+  </div>
+
+  <h1 class="hero-h1">
+    <span class="line1">Intelligence That</span>
+    <span class="line2">Builds the Future</span>
+  </h1>
+
+  <p class="hero-p">We build AI systems, computer vision pipelines, cybersecurity solutions, and full-stack applications — for companies that want to stay ahead.</p>
+
+  <div class="hero-btns">
+    <button class="hero-btn-p" onclick="go('projects')">Explore Our Work →</button>
+    <button class="hero-btn-o" onclick="go('contact')">Talk To Us</button>
+  </div>
+
+  <!-- Dashboard mockup -->
+  <div class="hero-mockup">
+    <div class="mockup-bar">
+      <div class="mockup-dot" style="background:#ff5f57"></div>
+      <div class="mockup-dot" style="background:#febc2e"></div>
+      <div class="mockup-dot" style="background:#28c840"></div>
+      <div class="mockup-url">app.lookstech.ai — Dashboard</div>
+    </div>
+    <div class="mockup-body">
+      <div class="mockup-sidebar">
+        <div class="mock-menu-item mock-active">Dashboard</div>
+        <div class="mock-menu-item mock-inactive">Projects</div>
+        <div class="mock-menu-item mock-inactive">Workshops</div>
+        <div class="mock-menu-item mock-inactive">Analytics</div>
+        <div class="mock-menu-item mock-inactive">Team</div>
+        <div class="mock-menu-item mock-inactive">Settings</div>
+      </div>
+      <div class="mockup-main">
+        <div class="mock-stat-row">
+          <div class="mock-stat"><div class="mock-stat-n">12+</div><div class="mock-stat-l">Projects</div></div>
+          <div class="mock-stat"><div class="mock-stat-n">24</div><div class="mock-stat-l">Tasks</div></div>
+          <div class="mock-stat"><div class="mock-stat-n">99.99%</div><div class="mock-stat-l">Uptime</div></div>
+          <div class="mock-stat"><div class="mock-stat-n">3</div><div class="mock-stat-l">Workshops</div></div>
+        </div>
+        <div class="mock-chart">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:1px">PROJECT ACTIVITY</div>
+          <div class="mock-chart-bars">
+            <div class="bar" style="height:40%"></div><div class="bar" style="height:65%"></div>
+            <div class="bar" style="height:50%"></div><div class="bar" style="height:80%"></div>
+            <div class="bar" style="height:55%"></div><div class="bar" style="height:90%"></div>
+            <div class="bar" style="height:70%"></div><div class="bar" style="height:85%"></div>
+            <div class="bar" style="height:60%"></div><div class="bar" style="height:95%"></div>
+            <div class="bar" style="height:75%"></div><div class="bar" style="height:100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-sep"></span>AI & Machine Learning</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>Computer Vision</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>Cybersecurity</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>Full Stack Dev</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>Data Analytics</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>Tech Workshops</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>OCR Systems</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>AI & Machine Learning</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>Computer Vision</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>Cybersecurity</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>Full Stack Dev</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>Data Analytics</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>Tech Workshops</div>
+    <div class="marquee-item"><span class="marquee-sep"></span>OCR Systems</div>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section class="sec" id="services">
+  <div class="reveal">
+    <div class="sec-tag">What We Build</div>
+    <h2 class="sec-h">Our <span class="hl">Services</span></h2>
+    <p class="sec-p">Stop wasting time on tech that doesn't deliver. We build solutions engineered to work — and built to last.</p>
+  </div>
+  <div class="svc-grid reveal" style="transition-delay:.15s">
+    <div class="svc-card"><div class="svc-num">01</div><div class="svc-icon-box">🧠</div><h3 class="svc-h">AI & Machine Learning</h3><p class="svc-p">Custom ML models, OCR systems, and intelligent automation designed for your exact business context.</p><span class="svc-arrow">↗</span></div>
+    <div class="svc-card"><div class="svc-num">02</div><div class="svc-icon-box">👁️</div><h3 class="svc-h">Computer Vision</h3><p class="svc-p">Image recognition, graph analysis, and visual AI pipelines built with OpenCV and deep learning models.</p><span class="svc-arrow">↗</span></div>
+    <div class="svc-card"><div class="svc-num">03</div><div class="svc-icon-box">🔐</div><h3 class="svc-h">Cybersecurity</h3><p class="svc-p">End-to-end vulnerability audits, penetration testing, and enterprise-grade threat detection systems.</p><span class="svc-arrow">↗</span></div>
+    <div class="svc-card"><div class="svc-num">04</div><div class="svc-icon-box">💻</div><h3 class="svc-h">Web Development</h3><p class="svc-p">Full-stack React and Node.js applications with beautiful, high-performance, production-ready interfaces.</p><span class="svc-arrow">↗</span></div>
+    <div class="svc-card"><div class="svc-num">05</div><div class="svc-icon-box">📊</div><h3 class="svc-h">Data Analytics</h3><p class="svc-p">Business intelligence dashboards, Python analytics pipelines, and real-time data visualizations.</p><span class="svc-arrow">↗</span></div>
+    <div class="svc-card"><div class="svc-num">06</div><div class="svc-icon-box">🎓</div><h3 class="svc-h">Tech Training</h3><p class="svc-p">Hands-on workshops and corporate training in AI, ML, security, and modern web technologies.</p><span class="svc-arrow">↗</span></div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="sec" id="about" style="background:var(--bg2)">
+  <div class="about-grid">
+    <div class="reveal-left">
+      <div class="sec-tag sec-tag-v">Who We Are</div>
+      <h2 class="sec-h">Building the future of tech<br><span class="hl">from Madurai</span></h2>
+      <p class="sec-p" style="margin-bottom:32px">LOOKS TECH Solutions is an innovation-driven technology company bridging the gap between academic research and real-world applications. Founded by Dr. S. Kannan near Madurai Kamaraj University.</p>
+      <div class="check-row"><div class="check-icon">✓</div><span class="check-text">Research-grade AI solutions delivered at startup speed</span></div>
+      <div class="check-row"><div class="check-icon">✓</div><span class="check-text">Industry-ready training and hands-on workshops</span></div>
+      <div class="check-row"><div class="check-icon">✓</div><span class="check-text">Academic collaboration with Madurai Kamaraj University</span></div>
+      <div class="check-row"><div class="check-icon">✓</div><span class="check-text">End-to-end delivery with dedicated team support</span></div>
+      <div style="margin-top:32px">
+        <button class="btn-primary" onclick="go('contact')">Work With Us →</button>
+      </div>
+    </div>
+    <div class="about-visual reveal-right">
+      <div style="position:absolute;inset:0;border-radius:50%;border:1px solid rgba(77,240,255,.05);animation:spin 28s linear infinite"></div>
+      <div style="position:absolute;inset:40px;border-radius:50%;border:1px dashed rgba(124,106,255,.05);animation:spin 20s linear infinite reverse"></div>
+      <div class="about-card-main">
+        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:2px;margin-bottom:16px;text-transform:uppercase">Company Overview</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:28px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px" id="ov-n">12+</div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:1px;margin-bottom:20px">Active Projects Delivered</div>
+        <div style="height:1px;background:var(--border);margin-bottom:16px"></div>
+        <div style="display:flex;justify-content:space-between">
+          <div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--text)">4</div><div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px">Experts</div></div>
+          <div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--text)">5+</div><div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px">Workshops</div></div>
+          <div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:var(--text)">99.99%</div><div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px">Uptime</div></div>
+        </div>
+      </div>
+      <div class="about-card-float acf1">
+        <div class="acf-label">Response Time</div>
+        <div class="acf-val">24hrs</div>
+      </div>
+      <div class="about-card-float acf2">
+        <div class="acf-label">Client Satisfaction</div>
+        <div class="acf-val">98.7%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section class="sec" id="projects">
+  <div class="reveal">
+    <div class="sec-tag">Recent Work</div>
+    <h2 class="sec-h">Our <span class="hl">Projects</span></h2>
+    <p class="sec-p">Real-world solutions built with cutting-edge AI and engineering excellence.</p>
+  </div>
+  <div class="proj-list reveal" style="transition-delay:.15s">
+    <div class="proj-row"><span class="proj-num">01</span><div><div class="proj-info-h">AI OCR System</div><div class="proj-info-p">Hybrid ML + graph model for handwritten character recognition</div></div><span class="proj-tag-chip tag-active">● Active</span><span class="proj-tech">Python · TensorFlow</span><span class="proj-arrow">→</span></div>
+    <div class="proj-row"><span class="proj-num">02</span><div><div class="proj-info-h">Cyber Security Audit</div><div class="proj-info-p">Enterprise vulnerability analysis & threat detection pipeline</div></div><span class="proj-tag-chip tag-pending">◐ Pending</span><span class="proj-tech">Kali · Nmap</span><span class="proj-arrow">→</span></div>
+    <div class="proj-row"><span class="proj-num">03</span><div><div class="proj-info-h">LOOKS TECH Platform</div><div class="proj-info-p">Full responsive website, dashboard & team management system</div></div><span class="proj-tag-chip tag-done">✓ Done</span><span class="proj-tech">React · Node.js</span><span class="proj-arrow">→</span></div>
+    <div class="proj-row"><span class="proj-num">04</span><div><div class="proj-info-h">Image Graph Analyzer</div><div class="proj-info-p">Corner detection & adjacency analysis for visual graph construction</div></div><span class="proj-tag-chip tag-active">● Active</span><span class="proj-tech">OpenCV · Python</span><span class="proj-arrow">→</span></div>
+  </div>
+</section>
+
+<!-- ── WORKSHOPS ── -->
+<section class="sec" id="workshops" style="background:var(--bg2)">
+  <div class="reveal">
+    <div class="sec-tag sec-tag-v">Learn & Grow</div>
+    <h2 class="sec-h">Workshop <span class="hl">Centre</span></h2>
+    <p class="sec-p">Industry-ready, hands-on programs designed to accelerate your tech career from day one.</p>
+  </div>
+  <div class="ws-grid reveal" style="transition-delay:.15s">
+    <div class="ws-card"><span class="ws-em">🤖</span><div class="ws-h">AI & Machine Learning</div><p class="ws-p">Hands-on training on ML models, dataset preparation, and real-time applications.</p><div class="ws-meta"><span class="ws-chip">⏱ 6 Weeks</span><span class="ws-chip">👤 30 Seats</span></div><button class="ws-btn" onclick="go('contact')">Register Now <span>→</span></button></div>
+    <div class="ws-card"><span class="ws-em">💻</span><div class="ws-h">Full Stack Development</div><p class="ws-p">React, Node.js, REST API, and cloud deployment from zero to deployment.</p><div class="ws-meta"><span class="ws-chip">⏱ 8 Weeks</span><span class="ws-chip">👤 25 Seats</span></div><button class="ws-btn" onclick="go('contact')">Join Now <span>→</span></button></div>
+    <div class="ws-card"><span class="ws-em">👁️</span><div class="ws-h">Computer Vision & OCR</div><p class="ws-p">OpenCV, feature extraction, image processing, and OCR model development.</p><div class="ws-meta"><span class="ws-chip">⏱ 4 Weeks</span><span class="ws-chip">👤 20 Seats</span></div><button class="ws-btn" onclick="go('contact')">Enroll <span>→</span></button></div>
+    <div class="ws-card"><span class="ws-em">🔐</span><div class="ws-h">Cybersecurity Basics</div><p class="ws-p">Network security, ethical hacking fundamentals, and security testing tools.</p><div class="ws-meta"><span class="ws-chip">⏱ 5 Weeks</span><span class="ws-chip">👤 15 Seats</span></div><button class="ws-btn" onclick="go('contact')">Apply <span>→</span></button></div>
+    <div class="ws-card"><span class="ws-em">📊</span><div class="ws-h">Data Science & Analytics</div><p class="ws-p">Python analytics, data cleaning, visualization, and business dashboards.</p><div class="ws-meta"><span class="ws-chip">⏱ 6 Weeks</span><span class="ws-chip">👤 25 Seats</span></div><button class="ws-btn" onclick="go('contact')">Sign Up <span>→</span></button></div>
+    <div class="ws-card"><span class="ws-em">✍️</span><div class="ws-h">Research Paper Writing</div><p class="ws-p">Academic writing guidance — thesis, journals, and research publication support.</p><div class="ws-meta"><span class="ws-chip">⏱ 3 Weeks</span><span class="ws-chip">👤 10 Seats</span></div><button class="ws-btn" onclick="go('contact')">Start <span>→</span></button></div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="sec" id="pricing">
+  <div class="reveal" style="text-align:center">
+    <div class="sec-tag" style="justify-content:center;text-align:center">Pricing</div>
+    <h2 class="sec-h" style="text-align:center">Simple, <span class="hl">Transparent</span> Plans</h2>
+    <p class="sec-p" style="margin:0 auto">Flexible plans for individuals, startups, and enterprises. No hidden charges.</p>
+  </div>
+  <div class="price-grid reveal" style="transition-delay:.15s">
+    <div class="pc">
+      <div class="pc-badge">STARTER</div>
+      <div class="pc-tier">Individual</div>
+      <div class="pc-desc">For students and solo builders</div>
+      <div class="pc-price-wrap"><span class="pc-price">₹4,999</span><span class="pc-period">/mo</span></div>
+      <div class="pc-sep"></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">1 Project Support</span></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">AI/ML Workshop Access</span></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">Email Support</span></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">Basic Resources</span></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">Community Access</span></div>
+      <button class="pc-btn pc-btn-outline" onclick="go('contact')">Get Started</button>
+    </div>
+    <div class="pc pc-feat-card">
+      <div class="pc-glow"></div>
+      <div class="pc-badge" style="background:rgba(77,240,255,.12);border-color:rgba(77,240,255,.3)">MOST POPULAR</div>
+      <div class="pc-tier">Professional</div>
+      <div class="pc-desc">For startups & growing teams</div>
+      <div class="pc-price-wrap"><span class="pc-price">₹14,999</span><span class="pc-period">/mo</span></div>
+      <div class="pc-sep"></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">5 Projects Support</span></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">All Workshops Access</span></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">Priority Support</span></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">Source Code Access</span></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">Team of up to 5</span></div>
+      <div class="pc-feat-row"><div class="pf-check">✓</div><span class="pf-text">Custom Solutions</span></div>
+      <button class="pc-btn pc-btn-grad" onclick="go('contact')">Start Now</button>
+    </div>
+    <div class="pc">
+      <div class="pc-badge" style="border-color:rgba(124,106,255,.25);color:var(--violet2);background:rgba(124,106,255,.06)">ENTERPRISE</div>
+      <div class="pc-tier">Organization</div>
+      <div class="pc-desc">For large teams & institutions</div>
+      <div class="pc-price-wrap"><span class="pc-price">₹39,999</span><span class="pc-period">/mo</span></div>
+      <div class="pc-sep"></div>
+      <div class="pc-feat-row"><div class="pf-check" style="border-color:rgba(124,106,255,.2);background:rgba(124,106,255,.08);color:var(--violet2)">✓</div><span class="pf-text">Unlimited Projects</span></div>
+      <div class="pc-feat-row"><div class="pf-check" style="border-color:rgba(124,106,255,.2);background:rgba(124,106,255,.08);color:var(--violet2)">✓</div><span class="pf-text">Dedicated Team</span></div>
+      <div class="pc-feat-row"><div class="pf-check" style="border-color:rgba(124,106,255,.2);background:rgba(124,106,255,.08);color:var(--violet2)">✓</div><span class="pf-text">24/7 Support</span></div>
+      <div class="pc-feat-row"><div class="pf-check" style="border-color:rgba(124,106,255,.2);background:rgba(124,106,255,.08);color:var(--violet2)">✓</div><span class="pf-text">Custom AI Solutions</span></div>
+      <div class="pc-feat-row"><div class="pf-check" style="border-color:rgba(124,106,255,.2);background:rgba(124,106,255,.08);color:var(--violet2)">✓</div><span class="pf-text">Security Audit Included</span></div>
+      <div class="pc-feat-row"><div class="pf-check" style="border-color:rgba(124,106,255,.2);background:rgba(124,106,255,.08);color:var(--violet2)">✓</div><span class="pf-text">On-site Training</span></div>
+      <button class="pc-btn pc-btn-outline" onclick="go('contact')">Contact Sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM ── -->
+<section class="sec" id="team" style="background:var(--bg2)">
+  <div class="reveal">
+    <div class="sec-tag sec-tag-v">The People</div>
+    <h2 class="sec-h">Meet the <span class="hl">Team</span></h2>
+    <p class="sec-p">The minds behind the mission — experts in AI, operations, and field delivery.</p>
+  </div>
+  <div class="team-grid reveal" style="transition-delay:.15s">
+    <div class="tc">
+      <div class="tc-top" style="background:linear-gradient(135deg,rgba(77,240,255,.15),rgba(124,106,255,.1))">
+        <div class="tc-av">SK</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-name">Dr. S. Kannan</div>
+        <div class="tc-role">Founder</div>
+        <div class="tc-desc">Visionary & academic liaison. Founder of Looks Tech Solutions.</div>
+        <div class="tc-links">
+          <a class="tc-link" href="mailto:founder@lookstech.com">✉ founder@lookstech.com</a>
+          <a class="tc-link" href="tel:+918681819168">☎ +91 86818 19168</a>
+        </div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-top" style="background:linear-gradient(135deg,rgba(124,106,255,.15),rgba(77,240,255,.1))">
+        <div class="tc-av">MS</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-name">Mr. M. Saravanakumar</div>
+        <div class="tc-role">Director</div>
+        <div class="tc-desc">Director — operations & project delivery.</div>
+        <div class="tc-links">
+          <a class="tc-link" href="mailto:saravanakumasr@gmail.com">✉ saravanakumasr@gmail.com</a>
+          <a class="tc-link" href="tel:+918681819168">☎ +91 86818 19168</a>
+        </div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-top" style="background:linear-gradient(135deg,rgba(77,240,255,.12),rgba(124,106,255,.15))">
+        <div class="tc-av">DD</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-name">Mrs. M. Dharani Devi</div>
+        <div class="tc-role">Manager</div>
+        <div class="tc-desc">Manager — training, workshops & HR coordination.</div>
+        <div class="tc-links">
+          <a class="tc-link" href="mailto:manager@lookstech.com">✉ manager@lookstech.com</a>
+          <a class="tc-link" href="tel:+919894694968">☎ +91 98946 94968</a>
+        </div>
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-top" style="background:linear-gradient(135deg,rgba(124,106,255,.12),rgba(77,240,255,.12))">
+        <div class="tc-av">BJ</div>
+      </div>
+      <div class="tc-body">
+        <div class="tc-name">Mr. Balaji</div>
+        <div class="tc-role">Member</div>
+        <div class="tc-desc">Team member — support & field operations.</div>
+        <div class="tc-links">
+          <a class="tc-link" href="mailto:balaji@lookstech.com">✉ balaji@lookstech.com</a>
+          <a class="tc-link" href="tel:+919894694968">☎ +91 98946 94968</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="sec" id="testimonials">
+  <div class="reveal" style="text-align:center">
+    <div class="sec-tag" style="justify-content:center">Client Stories</div>
+    <h2 class="sec-h" style="text-align:center">What They <span class="hl">Say</span></h2>
+  </div>
+  <div class="tst-grid reveal" style="transition-delay:.15s">
+    <div class="tst"><div class="tst-q">"</div><p class="tst-p">LOOKS TECH transformed our product with their AI OCR system. Accuracy went from 60% to 97%. Exceptional team and delivery speed.</p><div class="tst-author"><div class="tst-av">RK</div><div><div class="tst-name">Ravi Kumar</div><div class="tst-role">Startup Founder</div></div></div></div>
+    <div class="tst"><div class="tst-q">"</div><p class="tst-p">Attended their Full Stack workshop — best investment of my time. Got placed in 3 weeks. The curriculum is genuinely industry-ready.</p><div class="tst-author"><div class="tst-av">PM</div><div><div class="tst-name">Priya Menon</div><div class="tst-role">Software Engineer</div></div></div></div>
+    <div class="tst"><div class="tst-q">"</div><p class="tst-p">Their collaboration with academia is seamless. Research-grade work at startup speed. Highly recommended for any institution or company.</p><div class="tst-author"><div class="tst-av">AS</div><div><div class="tst-name">Dr. Arun Selvam</div><div class="tst-role">Professor, MKU</div></div></div></div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="sec" id="contact" style="background:var(--bg2)">
+  <div class="reveal">
+    <div class="sec-tag sec-tag-v">Get In Touch</div>
+    <h2 class="sec-h">Let's Build <span class="hl">Together</span></h2>
+    <p class="sec-p">Have a project in mind or want to join a workshop? We respond within 24 hours.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info reveal-left" style="transition-delay:.1s">
+      <div class="ci-card"><div class="ci-label">📍 Address</div><div class="ci-val">13 PMA Building, Vadapalanji,<br>Near Madurai Kamaraj University,<br>Madurai, Tamil Nadu, India</div></div>
+      <div class="ci-card"><div class="ci-label">📞 Phone</div><div class="ci-val"><a href="tel:+918681819168">+91 86818 19168</a></div></div>
+      <div class="ci-card"><div class="ci-label">📧 Email</div><div class="ci-val"><a href="mailto:saravanakumasr@gmail.com">saravanakumasr@gmail.com</a><br><a href="mailto:msaravanakumarsk.in@gmail.com">msaravanakumarsk.in@gmail.com</a></div></div>
+      <a class="wa-card" href="https://wa.me/918681819168" target="_blank"><span style="font-size:20px">💬</span><span class="wa-text">Chat on WhatsApp</span></a>
+    </div>
+    <div class="form-wrap reveal-right" style="transition-delay:.1s">
+      <div class="form-h">Send a Message</div>
+      <input class="field" placeholder="Your Name" type="text">
+      <input class="field" placeholder="Your Email" type="email">
+      <input class="field" placeholder="Subject" type="text">
+      <textarea class="field" placeholder="Tell us about your project or query..."></textarea>
+      <button class="submit-btn">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="logo" style="margin-bottom:18px;display:flex;align-items:center;gap:10px">
+        <div class="logo-icon">LTS</div>
+        <div>
+          <div class="logo-name">LOOKS TECH</div>
+          <div class="logo-sub">Solutions</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--text3);line-height:1.75;max-width:260px">Pioneering AI, Computer Vision, and Cybersecurity solutions from Madurai to the world.</p>
+    </div>
+    <div>
+      <div class="footer-col-h">Navigation</div>
+      <a class="footer-link" onclick="go('hero')">Home</a>
+      <a class="footer-link" onclick="go('services')">Services</a>
+      <a class="footer-link" onclick="go('about')">About</a>
+      <a class="footer-link" onclick="go('projects')">Projects</a>
+    </div>
+    <div>
+      <div class="footer-col-h">Programs</div>
+      <a class="footer-link" onclick="go('workshops')">Workshops</a>
+      <a class="footer-link" onclick="go('pricing')">Pricing</a>
+      <a class="footer-link" onclick="go('team')">Team</a>
+      <a class="footer-link" onclick="go('contact')">Contact</a>
+    </div>
+    <div>
+      <div class="footer-col-h">Contact</div>
+      <div class="footer-link" style="cursor:default">13 PMA Building, Vadapalanji</div>
+      <div class="footer-link" style="cursor:default">Madurai, Tamil Nadu</div>
+      <a class="footer-link" href="tel:+918681819168">+91 86818 19168</a>
+      <a class="footer-link" href="mailto:saravanakumasr@gmail.com">saravanakumasr@gmail.com</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 LOOKS TECH SOLUTIONS — ALL RIGHTS RESERVED</span>
+    <span class="footer-loc">MADURAI · TAMIL NADU · INDIA</span>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50)
+});
+
+// Smooth scroll
+function go(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Scroll reveal
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add('visible')
+  })
+},{threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+
+// Stagger children
+document.querySelectorAll('.svc-grid,.ws-grid,.team-grid,.tst-grid,.proj-list,.price-grid').forEach(grid=>{
+  Array.from(grid.children).forEach((child,i)=>{
+    child.style.transitionDelay=`${i*0.08}s`
+  })
+});
+
+// Nav active highlight
+const sections=['hero','services','about','projects','workshops','pricing','team','testimonials','contact'];
+const navBtns=document.querySelectorAll('.nl');
+window.addEventListener('scroll',()=>{
+  let current='hero';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&window.scrollY>=el.offsetTop-120)current=id;
+  });
+  navBtns.forEach(btn=>{
+    const match=btn.textContent.toLowerCase()===current||
+      (current==='hero'&&btn.textContent==='Home')||
+      (current==='testimonials'&&btn.textContent==='Testimonials');
+    btn.classList.toggle('act',match);
+  });
+});
+</script>
+</body>
+</html>
